@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#160b2b">
+  <title>Nuestro pequeño universo ❤️</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: #fff;
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      background: radial-gradient(circle at top, #46205f, #160b2b 58%, #090611);
+      text-align: center;
+    }
+    .intro { padding: 30px 18px 18px; }
+    h1 { margin: 0 0 10px; font-size: clamp(27px, 6vw, 42px); }
+    .intro p { max-width: 620px; margin: 0 auto 18px; color: #f5dff8; line-height: 1.6; }
+    .heart { color: #ff8bcf; }
+    #viewer { width: min(100%, 1100px); height: min(68vh, 620px); min-height: 340px; margin: 0 auto; border: 2px solid #e8a5f4; border-radius: 18px; overflow: hidden; box-shadow: 0 0 30px #d64be866; }
+    .hint { padding: 14px 18px 30px; color: #f4d7f4; font-size: 14px; }
+    .footer { padding: 0 18px 28px; color: #cdb6d8; font-size: 12px; }
+    @media (max-width: 600px) { #viewer { height: 58vh; min-height: 320px; border-radius: 0; border-left: 0; border-right: 0; } }
+  </style>
+</head>
+<body>
+  <header class="intro">
+    <h1> nuestro pequeño universo <span class="heart">♥</span></h1>
+    <p>Aunque estemos lejos, quería regalarte un lugar donde podamos encontrarnos. Gira la imagen y explora este pequeño mundo que preparé para nosotros. ❤️</p>
+  </header>
+  <main>
+    <div id="viewer" aria-label="Fotografía panorámica de aniversario"></div>
+    <div class="hint">☝️ Desliza para mirar alrededor · Pellizca para acercar o alejar</div>
+  </main>
+  <div class="footer">Hecho con cariño, para nosotros dos. ♡</div>
+  <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+  <script>
+    pannellum.viewer('viewer', {
+      type: 'equirectangular',
+      panorama: 'panorama.png',
+      autoLoad: true,
+      showZoomCtrl: true,
+      compass: false,
+      hfov: 100,
+      pitch: 0,
+      yaw: 0
+    });
+  </script>
+</body>
+</html>
